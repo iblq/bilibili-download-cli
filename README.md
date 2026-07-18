@@ -2,7 +2,7 @@
 
 一个面向 AI Agent 的 Bilibili 内容下载 CLI。它提供稳定、可组合的命令行接口，支持视频、番剧、收藏夹、UP 主空间、合集、课程、音频、弹幕、字幕和封面等内容。
 
-项目包名是 `bilibili-download-cli`，安装后的短命令为 `bili-down`。
+npm 包名是 [`bili-down-cli`](https://www.npmjs.com/package/bili-down-cli)，安装后的短命令为 `bili-down`。
 
 ## 为什么适合 AI Agent
 
@@ -40,6 +40,13 @@ bili-down login --qr
 > 使用高画质内容通常需要先登录；音视频合并需要安装 FFmpeg。
 
 ## 安装
+
+### 从 npm 安装
+
+```bash
+npm install -g bili-down-cli
+bili-down --help
+```
 
 ### 从源码安装
 
@@ -163,6 +170,17 @@ npm run dev       # 本地运行
 npm run build     # 构建
 npm test          # 测试
 npm run typecheck # 类型检查
+```
+
+## 发布 npm 包
+
+推送与 `package.json` 版本一致的标签（例如 `v1.0.0`）会触发 GitHub Actions 发布。工作流使用 npm Trusted Publishing（OIDC），不需要在 GitHub 保存 npm 发布 token。
+
+首次启用时，需在 npmjs.com 的包设置中添加 Trusted Publisher：GitHub 用户 `iblq`、仓库 `bilibili-download-cli`、工作流文件名 `publish.yml`，并授权 `npm publish`。随后创建并推送标签：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 ## 许可证

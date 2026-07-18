@@ -1,5 +1,5 @@
 {
-  "name": "bilibili-download-cli",
+  "name": "bili-down-cli",
   "version": "1.0.0",
   "description": "B站视频下载 CLI 工具 — 支持各种 URL 类型的视频/音频/弹幕/字幕下载",
   "repository": {

@@ -2,7 +2,7 @@
 
 一个面向 AI Agent 的 Bilibili 内容下载 CLI。它提供稳定、可组合的命令行接口，支持视频、番剧、收藏夹、UP 主空间、合集、课程、音频、弹幕、字幕和封面等内容。
 
-项目包名是 `bilibili-download-cli`，安装后的短命令为 `bili-down`。
+npm 包名是 [`bili-down-cli`](https://www.npmjs.com/package/bili-down-cli)，安装后的短命令为 `bili-down`。
 
 ## 为什么适合 AI Agent
 
@@ -40,6 +40,13 @@ bili-down login --qr
 > 使用高画质内容通常需要先登录；音视频合并需要安装 FFmpeg。
 
 ## 安装
+
+### 从 npm 安装
+
+```bash
+npm install -g bili-down-cli
+bili-down --help
+```
 
 ### 从源码安装
 

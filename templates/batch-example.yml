@@ -1,0 +1,32 @@
+# 批量下载配置示例
+# 使用: bili batch ./templates/batch-example.yml
+
+tasks:
+  # 示例1: 下载收藏夹中2024年之后的视频
+  - url: https://space.bilibili.com/8741628/favlist?fid=70263328
+    remark: "收藏夹示例"
+    stop:
+      # 第10页后停止
+      - [{ left: "page", operator: ">", right: "10" }]
+    download:
+      # 仅下载2024年之后的视频
+      - [{ left: "cTime", operator: ">", right: "2024-01-01" }]
+    settings:
+      startPage: 1
+      includeBoundsBV: false
+      alertAfterComplete: true
+
+  # 示例2: 下载UP主全部视频，标题含"教程"
+  - url: https://space.bilibili.com/8741628/video
+    remark: "UP主教程视频"
+    download:
+      # 仅下载标题匹配正则的
+      - [{ left: "avTitle", operator: ":", right: ".*教程.*" }]
+      # 并且跳过已下载的
+      - [{ left: "_", operator: "!", right: "downloaded" }]
+    settings:
+      startPage: 1
+
+  # 示例3: 简单下载单个视频
+  - url: https://www.bilibili.com/video/BV1Ra4y177SE
+    remark: "单个视频"

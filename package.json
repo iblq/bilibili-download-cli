@@ -1,0 +1,53 @@
+{
+  "name": "bilibili-download-cli",
+  "version": "1.0.0",
+  "description": "B站视频下载 CLI 工具 — 支持各种 URL 类型的视频/音频/弹幕/字幕下载",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "bili-down": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "config/defaults.yml"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "bilibili",
+    "download",
+    "video",
+    "cli",
+    "b站",
+    "下载"
+  ],
+  "author": "",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^5.5.0",
+    "chalk": "^5.3.0",
+    "cli-progress": "^3.12.0",
+    "commander": "^12.1.0",
+    "ora": "^8.1.1",
+    "p-queue": "^8.0.1",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/cli-progress": "^3.11.6",
+    "@types/node": "^20.16.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

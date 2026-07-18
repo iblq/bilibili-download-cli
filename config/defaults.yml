@@ -1,0 +1,76 @@
+# B站视频下载器 - 默认配置
+# 此文件随项目和 npm 包发布。用户只需把需要修改的字段写入
+# ~/.bilibili-download/config.yml，或使用 bili-down config set 修改。
+
+# 下载设置
+download:
+  savePath: ~/.bilibili-download/downloads
+  format: 0           # 0=M4S分离下载+合并 1=FLV 2=MP4直接
+  poolSize: 3         # 并发下载数
+  maxFailRetry: 3     # 失败重试次数
+  multiThread:
+    count: 0          # 分片并发数，0=不开启
+    minFileSize: 0    # 最小分片文件大小(MB)
+    singlePattern: "github|ffmpeg|\\.m4s|\\.jpg|\\.png|\\.webp|\\.xml"
+  period:
+    betweenDownload: 3000
+    betweenQuery: 3000
+  thumbUp: false
+  playSound: true
+  isAlertIfDownloaded: true
+
+# 缓存和下载记录
+cache:
+  recordPath: ~/.bilibili-download/cache/record.json
+
+# 文件名命名格式
+name:
+  format: "UpName-avTitle-(:cTime cTime-)pAv2-qn"
+  date:
+    favTimePattern: "yyMMdd"
+    cTimePattern: "yyMMdd"
+  doAfterComplete: true
+
+# FFmpeg 设置
+ffmpeg:
+  path: "ffmpeg"
+  useForFLV: false
+
+# 仓库设置（防重复下载）
+repo:
+  enabled: true
+  saveOnDisabled: true
+  definitionStrictMode: false
+
+# 分页设置
+page:
+  size: 10
+  display: listAll
+
+# 代理设置（按需取消注释）
+proxy: {}
+
+https:
+  allowInsecure: false
+
+login:
+  method: qr
+
+restrictTempMode: on
+lockCheck: true
+maxAlertPrompt: 5
+
+# 视频编码优先级：7=AVC/H.264，13=AV1，12=HEVC/H.265
+videoCodecPriority: [7, 13, 12]
+
+# 音频质量优先级
+audioQualityPriority: [30280, 30232, 30216, -1, 30251, 30250]
+
+checkDashUrl: false
+ccLang: "zh-CN"
+
+# 默认下载清晰度：8K/HDR/4K/1080P60/1080P+/1080P/720P60/720P/480P/320P
+defaultQn: "4K"
+
+# User-Agent (PC Web)
+userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/109.0"

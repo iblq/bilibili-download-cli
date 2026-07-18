@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+download/
+.DS_Store
+*.m4s
+*.mp4
+*.flv
+
+# Local user data
+cache/record.json
+config/subscriptions.yml

@@ -20,6 +20,7 @@ description: >
 - **开发运行**: `npm run dev`
 - **重新构建**: `npm run build`
 - **本地数据目录**: `~/.bilibili-download/`
+- **默认配置**: 项目或已安装包中的 `config/defaults.yml`
 - **配置文件**: `~/.bilibili-download/config.yml`
 - **下载目录**: `~/.bilibili-download/downloads`（默认，可配置）
 - **Cookie**: `~/.bilibili-download/cookies.json`
@@ -128,7 +129,11 @@ YAML 配置文件，支持停止条件和下载条件。
 ```bash
 bili-down batch ./tasks.yml
 bili-down batch ./tasks.yml -q 1080P --order click --limit 30
+# 每个 UP 主按播放量下载前 20 个（自动使用 click 排序）
+bili-down batch ./tasks.yml --top 20
 ```
+
+`--top <n>` 会强制使用播放量排序（`click`），并将每个任务限制为前 N 个视频；无需再组合 `--order click --limit N`。
 
 ### 配置文件格式
 
@@ -210,9 +215,11 @@ bili-down config set download.savePath /path/to/downloads
 | `download.period.betweenDownload` | `3000` | 下载间隔(ms) |
 | `download.period.betweenQuery` | `3000` | 翻页间隔(>0随机1~3秒，0不等待) |
 | `page.size` | `10` | 列表每页条数 |
-| `ffmpeg.path` | `/opt/homebrew/bin/ffmpeg` | FFmpeg路径 |
+| `ffmpeg.path` | `ffmpeg` | 从系统 PATH 查找 FFmpeg |
 | `videoCodecPriority` | `[7,13,12]` | AVC > AV1 > HEVC |
 | `repo.enabled` | `true` | 防重复下载 |
+
+配置按以下优先级合并，后者覆盖前者：内置兜底值 → `config/defaults.yml` → `~/.bilibili-download/config.yml` → 环境变量。只需在用户配置中写入需要覆盖的字段；`bili-down config set` 会自动写入该用户配置文件。
 
 ### 文件名模板占位符
 
@@ -240,6 +247,7 @@ bili-down sync
 ```bash
 bili-down repo list
 bili-down repo clean
+bili-down repo remove <记录key>
 ```
 
 ## 8. 高级场景
@@ -274,8 +282,8 @@ tasks:
       - [{ left: "duration", operator: "<", right: "5:00" }]
 EOF
 
-# 执行：--order click 按播放量降序，--limit 80 取前80个
-bili-down batch /tmp/tasks.yml --order click --limit 80
+# 执行：按播放量降序，每个任务取前80个
+bili-down batch /tmp/tasks.yml --top 80
 ```
 
 支持多个UP主同时下载：
@@ -329,9 +337,9 @@ bili-down down BV1DLMn6wEyn --audio-only
 
 **修复：** 将 `data.list.count` 改为 `data.page.count`，修复后需 `npm run build` 重建。
 
-### batch 模式 `--limit` 依赖正确翻页
+### batch 模式按播放量取 Top N
 
-`batch` 命令的 `--limit` 通过 URL 中 `?order=click` 解析为 order。使用 batch 时必须同时传 `--order click --limit N` 同时指定排序和数量。
+使用 `bili-down batch tasks.yml --top N`。该参数会自动使用播放量排序并限制每个任务的下载数量，无需在 URL 中填写排序参数。
 
 ### 文件归档建议
 

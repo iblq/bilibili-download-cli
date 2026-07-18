@@ -165,6 +165,17 @@ npm test          # 测试
 npm run typecheck # 类型检查
 ```
 
+## 发布 npm 包
+
+推送与 `package.json` 版本一致的标签（例如 `v1.0.0`）会触发 GitHub Actions 发布。工作流使用 npm Trusted Publishing（OIDC），不需要在 GitHub 保存 npm 发布 token。
+
+首次启用时，需在 npmjs.com 的包设置中添加 Trusted Publisher：GitHub 用户 `iblq`、仓库 `bilibili-download-cli`、工作流文件名 `publish.yml`，并授权 `npm publish`。随后创建并推送标签：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
 ## 许可证
 
 Apache-2.0
